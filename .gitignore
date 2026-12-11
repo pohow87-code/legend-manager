@@ -1,0 +1,12 @@
+node_modules/
+dist/
+dist-*/
+test-results/
+playwright-report/
+*.xlsx
+*.xls
+*.personal-seed.json
+legend-manager-backup*.json
+Legend_Manager_Conversion_Report.md
+private/
+.env*
