@@ -4,7 +4,9 @@ import { registerSW } from 'virtual:pwa-register'
 import { Dashboard, type Commit } from './Dashboard'
 import { Batters, Pitchers } from './Tiers'
 import { Snipers } from './LegendDetails'
-import { gameSchema, importSnapshot, initialSnapshot, loadSnapshot, saveSnapshot, storageKey, type Game, type Snapshot } from './model'
+import { gameSchema, importSnapshot, initialSnapshot, legacyStorageKey, loadSnapshot, saveSnapshot, storageKey, type Game, type Snapshot } from './model'
+
+declare const __GAME_DATA__: unknown
 
 const tabs = [
   { id: 'materials', label: '재료 현황판', icon: LayoutGrid },
@@ -102,11 +104,9 @@ export function App() {
     }
   }, [])
   useEffect(() => {
-    async function load() {
+    function load() {
       try {
-        const response = await fetch(import.meta.env.BASE_URL + 'game-data.json')
-        if (!response.ok) throw new Error()
-        const seed = gameSchema.parse(await response.json())
+        const seed = gameSchema.parse(__GAME_DATA__)
         setGame(seed)
         try {
           setData(loadSnapshot(seed) ?? initialSnapshot(seed))
@@ -119,19 +119,35 @@ export function App() {
         setBootError('기본 데이터를 읽을 수 없습니다. 연결을 확인한 뒤 다시 열어 주세요.')
       }
     }
-    void load()
-    if (import.meta.env.PROD) update.current = registerSW({
+    load()
+    if (!import.meta.env.PROD) return
+    let registration: ServiceWorkerRegistration | undefined
+    let lastCheck = 0
+    function checkUpdate() {
+      if (!registration || !navigator.onLine || document.visibilityState !== 'visible' || Date.now() - lastCheck < 60_000) return
+      lastCheck = Date.now()
+      if (registration.waiting) setCanUpdate(true)
+      void registration.update().catch(() => undefined)
+    }
+    update.current = registerSW({
       immediate: true,
+      onRegisteredSW: (_url, value) => { registration = value },
       onNeedRefresh: () => setCanUpdate(true),
       onOfflineReady: () => setReadyOffline(true),
       onRegisterError: () => setError('오프라인 설치 구성에 실패했습니다. 연결을 확인한 뒤 다시 열어 주세요.'),
     })
+    document.addEventListener('visibilitychange', checkUpdate)
+    window.addEventListener('online', checkUpdate)
+    return () => {
+      document.removeEventListener('visibilitychange', checkUpdate)
+      window.removeEventListener('online', checkUpdate)
+    }
   }, [])
   useEffect(() => {
     if (!game) return
     const seed = game
     function sync(event: StorageEvent) {
-      if (event.key !== storageKey && event.key !== null) return
+      if (event.key !== storageKey && event.key !== legacyStorageKey && event.key !== null) return
       try {
         setData(loadSnapshot(seed) ?? initialSnapshot(seed))
         badStore.current = false

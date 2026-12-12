@@ -3,13 +3,26 @@ import { readFile } from 'node:fs/promises'
 import { resolve, sep } from 'node:path'
 
 const prefix = '/legend-manager/'
-const root = resolve('dist')
+const r2Root = resolve('dist')
+let root = r2Root
 const mime = { html: 'text/html', js: 'text/javascript', css: 'text/css', json: 'application/json',
   webmanifest: 'application/manifest+json', png: 'image/png' }
 let updated = false
 
 createServer(async (request, response) => {
   const { pathname } = new URL(request.url, 'http://localhost')
+  if (pathname === '/__test-r1' && request.method === 'POST' && process.env.R1_DIST_PATH) {
+    root = resolve(process.env.R1_DIST_PATH)
+    updated = false
+    response.writeHead(204).end()
+    return
+  }
+  if (pathname === '/__test-r2' && request.method === 'POST') {
+    root = r2Root
+    updated = false
+    response.writeHead(204).end()
+    return
+  }
   if (pathname === '/__test-release' && request.method === 'POST') {
     updated = true
     response.writeHead(204).end()

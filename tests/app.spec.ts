@@ -1,7 +1,8 @@
 import { test, expect, type Page } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
 
-const storageKey = 'legend-manager:/legend-manager/'
+const legacyStorageKey = 'legend-manager:/legend-manager/'
+const storageKey = legacyStorageKey + ':v2'
 const privateSeed = process.env.PRIVATE_SEED_PATH
 const search = (page: Page, value: string) => page.getByRole('textbox', { name: '레전드 또는 재료 검색' }).fill(value)
 const card = (page: Page, name: string) => page.getByRole('article', { name, exact: true })
@@ -272,7 +273,10 @@ test('migrates a real R1 storage shape without resurrecting deleted cards', asyn
   r1.settings.hideAcquired = true
   r1.batters[0].edited = Object.fromEntries(Object.entries(r1.batters[0].original).filter(([key]) => !['core', 'total'].includes(key)))
   r1.batters[0].edited.positionRank = 99
-  await page.evaluate(({ key, legacy }) => localStorage.setItem(key, JSON.stringify(legacy)), { key: storageKey, legacy: r1 })
+  await page.evaluate(({ key, priorKey, legacy }) => {
+    localStorage.setItem(priorKey, JSON.stringify(legacy))
+    localStorage.removeItem(key)
+  }, { key: storageKey, priorKey: legacyStorageKey, legacy: r1 })
   await page.reload()
   await expect(page.getByRole('article')).toHaveCount(73)
   await expect(card(page, '김동주')).toHaveCount(0)
@@ -374,4 +378,65 @@ test('card image can be replaced or removed without changing the card frame', as
   await page.getByRole('button', { name: '카드 이미지 제거' }).click()
   await page.getByRole('button', { name: '저장', exact: true }).click()
   await expect(page.getByRole('dialog').getByRole('img', { name: '나성범 카드' })).toHaveCount(0)
+})
+
+test('upgrades the deployed R1 build offline-safe without clearing personal or other caches', async ({ page, context, request }) => {
+  test.skip(!process.env.R1_DIST_PATH, 'R1_DIST_PATH is required for the previous release test')
+  const origin = new URL(process.env.PLAYWRIGHT_BASE_URL || 'http://localhost:4173').origin
+  expect((await request.post(origin + '/__test-r1')).ok()).toBe(true)
+  try {
+    await page.goto('./')
+    await expect(page.getByRole('article')).toHaveCount(71)
+    await page.evaluate(() => navigator.serviceWorker.ready.then(() => true))
+    await page.reload()
+    await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller))
+    const oldBundle = await page.locator('script[type=module][src]').first().getAttribute('src')
+    expect(oldBundle).toMatch(/\/assets\/.+\.js$/)
+    await search(page, '홍성흔')
+    const legend = card(page, '홍성흔')
+    const material = legend.getByRole('button', { name: '04 박경완', exact: true })
+    await material.click()
+    const priorRaw = await page.evaluate(key => localStorage.getItem(key), legacyStorageKey)
+    const prior = JSON.parse(priorRaw!)
+    expect(prior.schemaVersion).toBe(1)
+    await page.evaluate(async () => { await caches.open('unrelated-site-cache') })
+    await context.setOffline(true)
+    await page.reload()
+    await expect(page.getByRole('article')).toHaveCount(71)
+    await search(page, '홍성흔')
+    await expect(material).toHaveAttribute('aria-pressed', 'true')
+    await context.setOffline(false)
+
+    expect((await request.post(origin + '/__test-r2')).ok()).toBe(true)
+    await page.waitForTimeout(1100)
+    await page.evaluate(async () => { const registration = await navigator.serviceWorker.ready; await registration.update() })
+    const applyUpdate = page.getByRole('button', { name: '업데이트', exact: true })
+    await expect(applyUpdate).toBeVisible()
+    await expect(material).toHaveAttribute('aria-pressed', 'true')
+    await applyUpdate.click()
+    await expect(page.getByRole('article')).toHaveCount(74)
+    await expect(page.getByRole('link', { name: '저격 현황' })).toBeVisible()
+    await search(page, '홍성흔')
+    await expect(material).toHaveAttribute('aria-pressed', 'true')
+    expect(await page.evaluate(async path => {
+      for (const name of await caches.keys()) {
+        const cache = await caches.open(name)
+        if ((await cache.keys()).some(request => new URL(request.url).pathname === path)) return true
+      }
+      return false
+    }, oldBundle)).toBe(false)
+    expect(await page.evaluate(() => caches.has('unrelated-site-cache'))).toBe(true)
+
+    await context.setOffline(true)
+    await page.reload()
+    await expect(page.getByRole('article')).toHaveCount(74)
+    await search(page, '홍성흔')
+    await expect(material).toHaveAttribute('aria-pressed', 'true')
+    await material.click()
+    expect((await snapshot(page)).schemaVersion).toBe(2)
+    expect(await page.evaluate(key => localStorage.getItem(key), legacyStorageKey)).toBe(priorRaw)
+  } finally {
+    await context.setOffline(false)
+    await request.post(origin + '/__test-r2')
+  }
 })

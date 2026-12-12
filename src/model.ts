@@ -132,9 +132,10 @@ export function importSnapshot(value: unknown, current: Snapshot, game: Game): S
   }
 }
 
-export const storageKey = 'legend-manager:' + import.meta.env.BASE_URL
+export const legacyStorageKey = 'legend-manager:' + import.meta.env.BASE_URL
+export const storageKey = legacyStorageKey + ':v2'
 export function loadSnapshot(game: Game): Snapshot | null {
-  const stored = localStorage.getItem(storageKey)
+  const stored = localStorage.getItem(storageKey) ?? localStorage.getItem(legacyStorageKey)
   return stored ? migrate(JSON.parse(stored), game) : null
 }
 

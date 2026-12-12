@@ -1,7 +1,9 @@
+import { readFileSync } from 'node:fs'
 import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
 export default defineConfig({
+  define: { __GAME_DATA__: readFileSync(new URL('./public/game-data.json', import.meta.url), 'utf8') },
   base: process.env.PAGES_BASE || '/',
   plugins: [VitePWA({
     registerType: 'prompt',
