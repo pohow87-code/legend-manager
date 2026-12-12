@@ -1,5 +1,5 @@
 {
-  "seedVersion": "r1-2026-12-11",
+  "seedVersion": "r2-2026-12-12",
   "legends": [
     {
       "id": "l-s1-A7",
@@ -8811,6 +8811,402 @@
           "sourceRefs": [
             "Sheet2!P15"
           ]
+        }
+      ]
+    },
+    {
+      "id": "l-r2-nasungbum",
+      "name": "나성범",
+      "team": "NC",
+      "position": "RF",
+      "scout": false,
+      "sourceRefs": [
+        "사용자 게임 캡처 · 나성범"
+      ],
+      "materials": [
+        {
+          "id": "l-r2-nasungbum-m1",
+          "name": "이재학",
+          "kind": "player",
+          "team": "",
+          "suffix": "",
+          "year": "2013",
+          "rawLabel": "이재학 2013",
+          "hist": null,
+          "mileage": null,
+          "sourceRefs": [
+            "사용자 게임 캡처 · 나성범"
+          ],
+          "grade": "플래티넘"
+        },
+        {
+          "id": "l-r2-nasungbum-m2",
+          "name": "나성용",
+          "kind": "player",
+          "team": "",
+          "suffix": "",
+          "year": "2015",
+          "rawLabel": "나성용 2015",
+          "hist": null,
+          "mileage": null,
+          "sourceRefs": [
+            "사용자 게임 캡처 · 나성범"
+          ],
+          "grade": "플래티넘"
+        },
+        {
+          "id": "l-r2-nasungbum-m3",
+          "name": "하준영",
+          "kind": "player",
+          "team": "",
+          "suffix": "",
+          "year": "2022",
+          "rawLabel": "하준영 2022",
+          "hist": null,
+          "mileage": null,
+          "sourceRefs": [
+            "사용자 게임 캡처 · 나성범"
+          ],
+          "grade": "플래티넘"
+        },
+        {
+          "id": "l-r2-nasungbum-m4",
+          "name": "박석민",
+          "kind": "player",
+          "team": "",
+          "suffix": "",
+          "year": "2014",
+          "rawLabel": "박석민 2014",
+          "hist": null,
+          "mileage": null,
+          "sourceRefs": [
+            "사용자 게임 캡처 · 나성범"
+          ],
+          "grade": "플래티넘"
+        },
+        {
+          "id": "l-r2-nasungbum-m5",
+          "name": "이호준",
+          "kind": "player",
+          "team": "",
+          "suffix": "B",
+          "year": "2012",
+          "rawLabel": "이호준B 2012",
+          "hist": null,
+          "mileage": null,
+          "sourceRefs": [
+            "사용자 게임 캡처 · 나성범"
+          ],
+          "grade": "플래티넘"
+        },
+        {
+          "id": "l-r2-nasungbum-m6",
+          "name": "김경문",
+          "kind": "player",
+          "team": "",
+          "suffix": "",
+          "year": "1989",
+          "rawLabel": "김경문 1989",
+          "hist": null,
+          "mileage": null,
+          "sourceRefs": [
+            "사용자 게임 캡처 · 나성범"
+          ],
+          "grade": "플래티넘"
+        },
+        {
+          "id": "l-r2-nasungbum-m7",
+          "name": "NC",
+          "kind": "coach",
+          "team": "NC",
+          "suffix": "",
+          "year": "2021",
+          "rawLabel": "NC 2021",
+          "hist": null,
+          "mileage": null,
+          "sourceRefs": [
+            "사용자 게임 캡처 · 나성범"
+          ],
+          "grade": "플래티넘"
+        },
+        {
+          "id": "l-r2-nasungbum-m8",
+          "name": "KIA",
+          "kind": "coach",
+          "team": "KIA",
+          "suffix": "",
+          "year": "2022",
+          "rawLabel": "KIA 2022",
+          "hist": null,
+          "mileage": null,
+          "sourceRefs": [
+            "사용자 게임 캡처 · 나성범"
+          ],
+          "grade": "플래티넘"
+        }
+      ]
+    },
+    {
+      "id": "l-r2-hwangjaegyun",
+      "name": "황재균",
+      "team": "롯데",
+      "position": "3B",
+      "scout": false,
+      "sourceRefs": [
+        "사용자 게임 캡처 · 황재균"
+      ],
+      "materials": [
+        {
+          "id": "l-r2-hwangjaegyun-m1",
+          "name": "이정후",
+          "kind": "player",
+          "team": "",
+          "suffix": "",
+          "year": "2023",
+          "rawLabel": "이정후 2023",
+          "hist": null,
+          "mileage": null,
+          "sourceRefs": [
+            "사용자 게임 캡처 · 황재균"
+          ],
+          "grade": "플래티넘"
+        },
+        {
+          "id": "l-r2-hwangjaegyun-m2",
+          "name": "손아섭",
+          "kind": "player",
+          "team": "",
+          "suffix": "",
+          "year": "2021",
+          "rawLabel": "손아섭 2021",
+          "hist": null,
+          "mileage": null,
+          "sourceRefs": [
+            "사용자 게임 캡처 · 황재균"
+          ],
+          "grade": "플래티넘"
+        },
+        {
+          "id": "l-r2-hwangjaegyun-m3",
+          "name": "강민호",
+          "kind": "player",
+          "team": "",
+          "suffix": "",
+          "year": "2010",
+          "rawLabel": "강민호 2010",
+          "hist": null,
+          "mileage": null,
+          "sourceRefs": [
+            "사용자 게임 캡처 · 황재균"
+          ],
+          "grade": "플래티넘"
+        },
+        {
+          "id": "l-r2-hwangjaegyun-m4",
+          "name": "박재홍",
+          "kind": "player",
+          "team": "",
+          "suffix": "",
+          "year": "1997",
+          "rawLabel": "박재홍 1997",
+          "hist": null,
+          "mileage": null,
+          "sourceRefs": [
+            "사용자 게임 캡처 · 황재균"
+          ],
+          "grade": "플래티넘"
+        },
+        {
+          "id": "l-r2-hwangjaegyun-m5",
+          "name": "박용택",
+          "kind": "player",
+          "team": "",
+          "suffix": "",
+          "year": "2013",
+          "rawLabel": "박용택 2013",
+          "hist": null,
+          "mileage": null,
+          "sourceRefs": [
+            "사용자 게임 캡처 · 황재균"
+          ],
+          "grade": "플래티넘"
+        },
+        {
+          "id": "l-r2-hwangjaegyun-m6",
+          "name": "박상원",
+          "kind": "player",
+          "team": "",
+          "suffix": "",
+          "year": "2024",
+          "rawLabel": "박상원 2024",
+          "hist": null,
+          "mileage": null,
+          "sourceRefs": [
+            "사용자 게임 캡처 · 황재균"
+          ],
+          "grade": "플래티넘"
+        },
+        {
+          "id": "l-r2-hwangjaegyun-m7",
+          "name": "롯데",
+          "kind": "coach",
+          "team": "롯데",
+          "suffix": "",
+          "year": "2016",
+          "rawLabel": "롯데 2016",
+          "hist": null,
+          "mileage": null,
+          "sourceRefs": [
+            "사용자 게임 캡처 · 황재균"
+          ],
+          "grade": "플래티넘"
+        },
+        {
+          "id": "l-r2-hwangjaegyun-m8",
+          "name": "KT",
+          "kind": "coach",
+          "team": "KT",
+          "suffix": "",
+          "year": "2025",
+          "rawLabel": "KT 2025",
+          "hist": null,
+          "mileage": null,
+          "sourceRefs": [
+            "사용자 게임 캡처 · 황재균"
+          ],
+          "grade": "플래티넘"
+        }
+      ]
+    },
+    {
+      "id": "l-r2-sonminhan",
+      "name": "손민한",
+      "team": "롯데",
+      "position": "SP",
+      "scout": false,
+      "sourceRefs": [
+        "사용자 게임 캡처 · 손민한"
+      ],
+      "materials": [
+        {
+          "id": "l-r2-sonminhan-m1",
+          "name": "문동환",
+          "kind": "player",
+          "team": "",
+          "suffix": "",
+          "year": "1997",
+          "rawLabel": "문동환 1997",
+          "hist": null,
+          "mileage": null,
+          "sourceRefs": [
+            "사용자 게임 캡처 · 손민한"
+          ],
+          "grade": "플래티넘"
+        },
+        {
+          "id": "l-r2-sonminhan-m2",
+          "name": "진갑용",
+          "kind": "player",
+          "team": "",
+          "suffix": "",
+          "year": "1997",
+          "rawLabel": "진갑용 1997",
+          "hist": null,
+          "mileage": null,
+          "sourceRefs": [
+            "사용자 게임 캡처 · 손민한"
+          ],
+          "grade": "플래티넘"
+        },
+        {
+          "id": "l-r2-sonminhan-m3",
+          "name": "강민호",
+          "kind": "player",
+          "team": "",
+          "suffix": "",
+          "year": "2005",
+          "rawLabel": "강민호 2005",
+          "hist": null,
+          "mileage": null,
+          "sourceRefs": [
+            "사용자 게임 캡처 · 손민한"
+          ],
+          "grade": "플래티넘"
+        },
+        {
+          "id": "l-r2-sonminhan-m4",
+          "name": "신윤호",
+          "kind": "player",
+          "team": "",
+          "suffix": "",
+          "year": "2002",
+          "rawLabel": "신윤호 2002",
+          "hist": null,
+          "mileage": null,
+          "sourceRefs": [
+            "사용자 게임 캡처 · 손민한"
+          ],
+          "grade": "플래티넘"
+        },
+        {
+          "id": "l-r2-sonminhan-m5",
+          "name": "이호준",
+          "kind": "player",
+          "team": "",
+          "suffix": "B",
+          "year": "2013",
+          "rawLabel": "이호준B 2013",
+          "hist": null,
+          "mileage": null,
+          "sourceRefs": [
+            "사용자 게임 캡처 · 손민한"
+          ],
+          "grade": "플래티넘"
+        },
+        {
+          "id": "l-r2-sonminhan-m6",
+          "name": "윤형배",
+          "kind": "player",
+          "team": "",
+          "suffix": "",
+          "year": "1998",
+          "rawLabel": "윤형배 1998",
+          "hist": null,
+          "mileage": null,
+          "sourceRefs": [
+            "사용자 게임 캡처 · 손민한"
+          ],
+          "grade": "플래티넘"
+        },
+        {
+          "id": "l-r2-sonminhan-m7",
+          "name": "롯데",
+          "kind": "coach",
+          "team": "롯데",
+          "suffix": "",
+          "year": "2005",
+          "rawLabel": "롯데 2005",
+          "hist": null,
+          "mileage": null,
+          "sourceRefs": [
+            "사용자 게임 캡처 · 손민한"
+          ],
+          "grade": "플래티넘"
+        },
+        {
+          "id": "l-r2-sonminhan-m8",
+          "name": "NC",
+          "kind": "coach",
+          "team": "NC",
+          "suffix": "",
+          "year": "2015",
+          "rawLabel": "NC 2015",
+          "hist": null,
+          "mileage": null,
+          "sourceRefs": [
+            "사용자 게임 캡처 · 손민한"
+          ],
+          "grade": "플래티넘"
         }
       ]
     }

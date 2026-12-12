@@ -169,3 +169,61 @@ summary { font-weight: 650; padding: 3px; overflow-wrap: anywhere }
   .team-row button { padding-inline: 8px }
   .material { min-height: 40px }
 }
+
+/* R2 palette and card frame */
+:root { background: #101b2a; color: #f4f1e9; --surface: #1a2a3c; --border: #3a4a5c; --muted: #b7c3d2; --gold: #ebc77d }
+.topbar { background: #0c1521; border-bottom: 1px solid #524732 }
+nav a[aria-current=page]::after { background: var(--gold) }
+.brand-icon { color: var(--gold); background: #233347 }
+.page-heading h1, .team-section h2 { color: #f3d99c }
+.summary-item strong { color: #f3d99c }
+.button, .icon-button, .team-row button, .legend-card, .table-wrap, .pitcher-row, .settings-panel, .empty { background: #1a2a3c; color: #f4f1e9 }
+.button:hover, .icon-button:hover, tbody tr:hover { background: #253c53 }
+.button.primary { background: #e9c375; color: #191e28; border-color: #e9c375 }
+.button.primary:hover { background: #f7d798 }
+.search, .fields input, .fields select, .relation-field textarea { background: #142234; color: #f4f1e9 }
+select { color-scheme: dark }
+.card-identity, .details-lead { display: flex; align-items: center; gap: 12px }
+.legend-art { width: 42px; height: 54px; flex: 0 0 42px; border: 1px solid #a88b51; border-radius: 7px; background: linear-gradient(150deg, #182a42, #1b2331 58%, #564629); overflow: hidden }
+.legend-art img { display: block; width: 100%; height: 100%; object-fit: contain }
+.art-placeholder { display: grid; place-items: center; height: 100%; color: #ebc77d }
+.art-placeholder span { display: none }
+.details-lead .legend-art { width: 78px; height: 104px; flex-basis: 78px }
+.details-lead p { margin-bottom: 6px }
+.details-lead .button { margin: 3px 5px 0 0 }
+.rating-mark { color: #f3d99c }
+.legend-card.acquired { background: #394553 }
+.legend-header h3.scout { color: #98ccff }
+.card-tags span { color: #eff5fa; background: #35495f }
+.card-tags .scout-tag { color: #c4e1ff; background: #253e5a }
+.progress-row { padding-top: 4px }
+.progress-track { background: #34485a }
+.progress-track span { background: #d6b369 }
+.progress-value b { color: #f3d99c }
+.material { background: #23374d; border-color: #39536a; color: #f2f4f8 }
+.material-group, .acquired .material-group, .filter-bottom, td, th { border-color: #35475a }
+.material.hist, .material.mileage { color: #182630 }
+.material.owned { color: #ff9e9e }
+.material.owned.hist, .material.owned.mileage { color: #8e1428 }
+.material-check { background: #f1f5fb27 }
+thead th, .modal-heading, .modal-footer, dialog { background: #1a2a3c; color: #f4f1e9 }
+.accent { color: #9de1c8 }
+.difference { color: #ffd394 }
+.calculation { background: #253b48 }
+.button.danger { color: #ff9fae }
+.text-button { background: transparent; border: 0; padding: 0; color: inherit; font: inherit }
+.text-button:hover { text-decoration: underline }
+.stat-card { margin: 12px 0; padding: 12px; border: 1px solid var(--border); border-radius: 8px }
+.stat-values { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 9px 0; gap: 6px }
+.stat-values div { background: #22374c; text-align: center; padding: 6px 2px; border-radius: 6px }
+.stat-values small, .stat-values b { display: block }
+.stat-values small { color: var(--muted) }
+.detail-space { margin: 13px 0 }
+.recipe-detail { display: grid; gap: 6px }
+.recipe-detail article { background: #21354a; border-radius: 7px; padding: 8px 10px }
+.sniper-row { grid-template-columns: 24px 1fr auto }
+@media (max-width:650px) {
+  nav { flex-wrap: wrap }
+  nav a { min-width: max-content }
+  nav a svg { display: none }
+}

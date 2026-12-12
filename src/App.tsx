@@ -1,14 +1,16 @@
 import { useEffect, useRef, useState } from 'react'
-import { CircleDot, CircleAlert, CircleCheck, Download, LayoutGrid, ListOrdered, RefreshCw, RotateCcw, Settings as SettingsIcon, Upload, WifiOff } from 'lucide-react'
+import { CircleDot, Crosshair, CircleAlert, CircleCheck, Download, LayoutGrid, ListOrdered, RefreshCw, RotateCcw, Settings as SettingsIcon, Upload, WifiOff } from 'lucide-react'
 import { registerSW } from 'virtual:pwa-register'
 import { Dashboard, type Commit } from './Dashboard'
 import { Batters, Pitchers } from './Tiers'
+import { Snipers } from './LegendDetails'
 import { gameSchema, importSnapshot, initialSnapshot, loadSnapshot, saveSnapshot, storageKey, type Game, type Snapshot } from './model'
 
 const tabs = [
   { id: 'materials', label: '재료 현황판', icon: LayoutGrid },
   { id: 'batters', label: '타자 티어', icon: ListOrdered },
   { id: 'pitchers', label: '투수 티어', icon: CircleDot },
+  { id: 'snipers', label: '저격 현황', icon: Crosshair },
   { id: 'settings', label: '설정', icon: SettingsIcon },
 ] as const
 function currentTab() { return tabs.find(tab => '#' + tab.id === location.hash)?.id ?? 'materials' }
@@ -26,14 +28,19 @@ function Settings({ game, data, commit }: { game: Game, data: Snapshot, commit: 
     setTimeout(() => URL.revokeObjectURL(url), 1000)
     setMessage({ error: false, text: '백업 파일을 내보냈습니다.' })
   }
-  async function upload(file: File) {
+  async function upload(file: File, externalOnly = false) {
     try {
       const value: unknown = JSON.parse(await file.text())
       importSnapshot(value, data, game)
-      const seeds = typeof value === 'object' && value && 'format' in value && value.format === 'legend-manager-personal-seed'
-      if (confirm(seeds ? '개인 초기 상태를 가져올까요? 기본 레전드의 획득 및 보유 상태가 교체됩니다.' :
+      const format = typeof value === 'object' && value && 'format' in value ? value.format : null
+      const seeds = format === 'legend-manager-personal-seed'
+      const external = format === 'legend-manager-external'
+      if (externalOnly && !external) throw new Error('R2 외부 데이터 패키지를 선택하세요.')
+      if (confirm(external ? '외부 데이터를 적용할까요? 보유 상태와 사용자 수정값은 유지됩니다.' :
+        seeds ? '개인 초기 상태를 가져올까요? 기본 레전드의 획득 및 보유 상태가 교체됩니다.' :
         '이 백업으로 복원할까요? 현재 개인 데이터와 설정이 교체됩니다.')) {
-        if (commit(current => importSnapshot(value, current, game))) setMessage({ error: false, text: seeds ? '개인 초기 상태를 가져왔습니다.' : '백업을 복원했습니다.' })
+        if (commit(current => importSnapshot(value, current, game))) setMessage({ error: false,
+          text: external ? '외부 데이터를 가져왔습니다.' : seeds ? '개인 초기 상태를 가져왔습니다.' : '백업을 복원했습니다.' })
       }
     } catch (error) {
       setMessage({ error: true, text: error instanceof SyntaxError ? 'JSON 파일을 읽을 수 없습니다.' : error instanceof Error ? error.message : '가져오기에 실패했습니다.' })
@@ -52,6 +59,14 @@ function Settings({ game, data, commit }: { game: Game, data: Snapshot, commit: 
         e.target.value = ''
         if (file) void upload(file)
       }} />
+    </section>
+    <section className="settings-panel"><h2>외부 데이터 가져오기</h2>
+      <p>{data.r2.external ? '컴프야펀 데이터 적용됨' : '기본 능력치, 외부 평점, 구종 및 저격 후보를 기기에 가져옵니다.'}</p>
+      <label className="button"><Upload size={17} />외부 JSON 파일 선택<input className="sr-only" type="file" accept=".json,application/json" aria-label="외부 JSON 파일 선택" onChange={event => {
+        const file = event.target.files?.[0]
+        event.target.value = ''
+        if (file) void upload(file, true)
+      }} /></label>
     </section>
     <section className="settings-panel"><h2>전체 초기화</h2><p>브라우저의 개인 기록과 설정을 기본값으로 되돌립니다. 초기화 전에 백업을 내려받으세요.</p>
       <button className="button danger" onClick={() => {
@@ -94,7 +109,7 @@ export function App() {
         const seed = gameSchema.parse(await response.json())
         setGame(seed)
         try {
-          setData(loadSnapshot() ?? initialSnapshot(seed))
+          setData(loadSnapshot(seed) ?? initialSnapshot(seed))
         } catch {
           badStore.current = true
           setError('브라우저에 저장된 데이터를 읽을 수 없습니다. 설정에서 유효한 백업을 복원하거나 초기화하세요.')
@@ -118,7 +133,7 @@ export function App() {
     function sync(event: StorageEvent) {
       if (event.key !== storageKey && event.key !== null) return
       try {
-        setData(loadSnapshot() ?? initialSnapshot(seed))
+        setData(loadSnapshot(seed) ?? initialSnapshot(seed))
         badStore.current = false
         setError('')
       } catch {
@@ -137,7 +152,7 @@ export function App() {
       return false
     }
     try {
-      const next = change(badStore.current ? data : loadSnapshot() ?? initialSnapshot(game))
+      const next = change(badStore.current ? data : loadSnapshot(game) ?? initialSnapshot(game))
       saveSnapshot(next)
       badStore.current = false
       setData(next)
@@ -167,6 +182,7 @@ export function App() {
     {!bootError && !data && <main className="shell empty" role="status">기본 데이터를 불러오는 중입니다…</main>}
     {data && game && (tab === 'settings' ? <Settings game={game} data={data} commit={commit} />
       : tab === 'batters' ? <Batters data={data} commit={commit} />
-        : tab === 'pitchers' ? <Pitchers data={data} commit={commit} /> : <Dashboard data={data} commit={commit} />)}
+        : tab === 'pitchers' ? <Pitchers data={data} commit={commit} />
+        : tab === 'snipers' ? <Snipers data={data} commit={commit} /> : <Dashboard data={data} commit={commit} />)}
   </>
 }

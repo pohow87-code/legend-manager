@@ -24,13 +24,23 @@ export function LegendEditor({ legend, isNew, onSave, onDelete, onClose }: {
   legend: Legend, isNew: boolean, onSave: (value: Legend) => void, onDelete: () => void, onClose: () => void,
 }) {
   const [draft, setDraft] = useState(legend)
+  const [error, setError] = useState('')
   const [slot, setSlot] = useState<string | null>(null)
   function editMaterial(id: string, patch: Partial<Material>) {
     setDraft(current => ({ ...current, materials: current.materials.map(material => material.id === id ? { ...material, ...patch } : material) }))
   }
   return <Modal title={isNew ? '레전드 추가' : legend.name + ' 편집'} onClose={onClose}>
-    <form onSubmit={event => { event.preventDefault(); onSave(draft) }}>
+    <form onSubmit={event => { event.preventDefault()
+      const players = draft.materials.filter(item => item.kind === 'player').length
+      const coaches = draft.materials.length - players
+      const before = legend.materials.filter(item => item.kind === 'player').length
+      if (players > Math.max(6, before) || coaches > Math.max(2, legend.materials.length - before)) {
+        setError('선수 재료는 최대 6개, 코치 재료는 최대 2개로 등록할 수 있습니다.')
+        return
+      }
+      onSave(draft) }}>
       <div className="modal-body">
+        {error && <p className="notice error" role="alert">{error}</p>}
         <div className="fields">
           <label>레전드 이름<input required pattern={'.*\\S.*'} value={draft.name} onChange={e => setDraft({ ...draft, name: e.target.value })} /></label>
           <label>구단<input required pattern={'.*\\S.*'} value={draft.team} onChange={e => setDraft({ ...draft, team: e.target.value })} /></label>
@@ -41,8 +51,9 @@ export function LegendEditor({ legend, isNew, onSave, onDelete, onClose }: {
           <label><input type="checkbox" checked={draft.scout} onChange={e => setDraft({ ...draft, scout: e.target.checked })} />스카우트 가능</label>
         </div>
         <div className="edit-material-heading"><h3>재료 <small>{draft.materials.length}개</small></h3>
-          <button type="button" className="button" onClick={() => {
+          <button type="button" className="button" disabled={draft.materials.length >= 8} onClick={() => {
             const material = blankMaterial()
+            if (draft.materials.filter(item => item.kind === "player").length >= 6) material.kind = "coach"
             setDraft({ ...draft, materials: [...draft.materials, material] })
             setSlot(material.id)
           }}><Plus size={16} />재료 추가</button>
@@ -54,6 +65,7 @@ export function LegendEditor({ legend, isNew, onSave, onDelete, onClose }: {
             <label>카드 구분<select value={material.kind} onChange={e => editMaterial(material.id, { kind: e.target.value as Material['kind'] })}>
               <option value="player">선수</option><option value="coach">코치</option>
             </select></label>
+            <label>등급<select value={material.grade ?? ""} onChange={e => editMaterial(material.id, { grade: e.target.value ? "플래티넘" : undefined })}><option value="">미등록</option><option>플래티넘</option></select></label>
             <label>재료명<input value={material.name} onChange={e => editMaterial(material.id, { name: e.target.value })} /></label>
             <label>연도<input value={material.year} onChange={e => editMaterial(material.id, { year: e.target.value })} /></label>
             <label>구단<input value={material.team} onChange={e => editMaterial(material.id, { team: e.target.value })} /></label>

@@ -10,3 +10,6 @@ legend-manager-backup*.json
 Legend_Manager_Conversion_Report.md
 private/
 .env*
+*.har
+*.external.json
+Legend_Manager_R2_Mapping.md
